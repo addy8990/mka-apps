@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffe3d1">
+<meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MKA Apps">
 <link rel="manifest" href="manifest.json">
@@ -14,31 +14,32 @@
 <title>MKA Apps</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Poppins:wght@600&display=swap">
 <style>
-:root{--ink:#1d2230;--head:#9a4a22;--line:#e8c6b0}
+:root{--ink:#1d2230;--head:#5b21b6;--line:#d9ccf5}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:#ffd3b8}
-body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(#ffe3d1,#ffd3b8);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+html{background:#5b21b6}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(#7c3aed,#5b21b6);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif}
 .bar,main{max-width:600px;margin:auto;padding-left:16px;padding-right:16px}
 header{padding-top:env(safe-area-inset-top)}
 .bar{min-height:68px;display:flex;align-items:center;gap:12px}
 .bar img{height:36px}
-h1{font:600 22px Poppins,system-ui,sans-serif;margin:0 auto 0 0}
+h1{font:600 22px Poppins,system-ui,sans-serif;margin:0 auto 0 0;color:#fff}
 main{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--head);margin:22px 0 10px 4px}
+h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:22px 0 10px 4px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{display:flex;flex-direction:column;gap:12px;min-height:122px;padding:14px;border-radius:18px;color:inherit;text-decoration:none;box-shadow:0 2px 5px #9a4a221f;-webkit-tap-highlight-color:transparent}
+.tile{display:flex;flex-direction:column;gap:12px;min-height:122px;padding:14px;border-radius:18px;color:inherit;text-decoration:none;box-shadow:0 3px 8px #2e106559;-webkit-tap-highlight-color:transparent}
 .tile:active{transform:scale(.97)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--head);outline-offset:2px}
-.ic{width:52px;height:52px;border-radius:14px;background:#ffffffa6;display:grid;place-items:center}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ic{width:52px;height:52px;border-radius:14px;background:#ffffffe0;display:grid;place-items:center}
 .ic img{width:32px;height:32px}
 .tile b{font-size:15px;font-weight:700;line-height:1.25;text-transform:uppercase;overflow-wrap:break-word}
-#ins{font:500 15px "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#b83f13;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+#ins{font:500 15px "IBM Plex Sans",system-ui,sans-serif;color:#5b21b6;background:#fff;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
 #help{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 18px}
 #help p{margin:0}
 #view{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #view div{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 8px;border-bottom:1px solid var(--line)}
-#view button{font:500 16px "IBM Plex Sans",system-ui,sans-serif;color:#b83f13;background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer}
+#view button{font:500 16px "IBM Plex Sans",system-ui,sans-serif;color:#5b21b6;background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer}
+#view button:focus-visible{outline-color:var(--head)}
 #view iframe{flex:1;width:100%;border:0}
 </style>
 </head>
@@ -60,11 +61,11 @@ const DEFECT = 'https://script.google.com/macros/s/AKfycbzUu24S-uKmp_aYfyn7OVK9x
 /* Tambah app baru: salin satu baris { ... }, tukar id, bahagian, nama, url, icon dan warna.
    icon = nama fail .svg dalam repo ini (report, sign, tool, check, car, app). */
 const APPS = [
-  { id: 'sales',   bahagian: 'Sales', nama: 'Defect Report',   url: DEFECT + '?page=sales', icon: 'report', warna: '#fff0c2', dalam: true },
-  { id: 'signoff', bahagian: 'Project Site', nama: 'Defect Sign‑Off', url: DEFECT,       icon: 'sign', warna: '#d6e6fd', dalam: true },
-  { id: 'maintenance', bahagian: 'Project Site', nama: 'Defect / Maintenance Form', url: 'https://script.google.com/macros/s/AKfycbzjUGRvIkPjq-N7waP75C9A7Y7Hq_H9zTH04T_3Risv3kJ-yQxkhm4Sq5_-wGguGiII/exec', icon: 'tool', warna: '#dff3f0', dalam: true },
-  { id: 'qc', bahagian: 'Project Site', nama: 'Site QC', url: 'https://script.google.com/macros/s/AKfycbwn2MSFP6zzzKxkEriYt3EKeqngqUAGV9Tl4mZ-fXwaO1dxb9FLSwcS6HjWe21dGvCaTw/exec', icon: 'check', warna: '#e4f6cf', dalam: true },
-  { id: 'mileage', bahagian: 'Staff', nama: 'Mileage Claim', url: 'https://script.google.com/macros/s/AKfycbwBHczLpopgk_wl52LMplSNA9zW59oTxoLPW2HxyNBvQscR399jklDMA_S32j9XovMiKw/exec', icon: 'car', warna: '#e9e1fb', dalam: true },
+  { id: 'sales',   bahagian: 'Sales', nama: 'Defect Report',   url: DEFECT + '?page=sales', icon: 'report', warna: '#ffc21a', dalam: true },
+  { id: 'maintenance', bahagian: 'Project Site', nama: 'Defect / Maintenance Form', url: 'https://script.google.com/macros/s/AKfycbzjUGRvIkPjq-N7waP75C9A7Y7Hq_H9zTH04T_3Risv3kJ-yQxkhm4Sq5_-wGguGiII/exec', icon: 'tool', warna: '#1fd1e0', dalam: true },
+  { id: 'qc', bahagian: 'Project Site', nama: 'Site QC', url: 'https://script.google.com/macros/s/AKfycbwn2MSFP6zzzKxkEriYt3EKeqngqUAGV9Tl4mZ-fXwaO1dxb9FLSwcS6HjWe21dGvCaTw/exec', icon: 'check', warna: '#5fdc3c', dalam: true },
+  { id: 'signoff', bahagian: 'Installer', nama: 'Defect Sign‑Off', url: DEFECT,       icon: 'sign', warna: '#ff7a1f', dalam: true },
+  { id: 'mileage', bahagian: 'Staff', nama: 'Mileage Claim', url: 'https://script.google.com/macros/s/AKfycbwBHczLpopgk_wl52LMplSNA9zW59oTxoLPW2HxyNBvQscR399jklDMA_S32j9XovMiKw/exec', icon: 'car', warna: '#ff6fae', dalam: true },
 ];
 
 const $ = id => document.getElementById(id);
