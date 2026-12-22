@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MKA Apps">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>MKA Apps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Poppins:wght@600&display=swap">
+<style>
+:root{--o:#EB5C2B;--ink:#2f2e2e;--mute:#6b6969;--line:#e2dfdc;--bg:#f6f4f2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 16px 0}
+.bar{max-width:880px;min-height:64px;margin:auto;display:flex;align-items:center;gap:12px}
+.bar img{height:36px}
+.bar b,h1,.tile b{font-family:Poppins,system-ui,sans-serif;font-weight:600}
+.bar b{font-size:18px;margin-right:auto}
+#ins{font:500 15px "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#b83f13;border:0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+#help{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+#help p{margin:0}
+main{max-width:880px;margin:auto;padding:28px 16px 48px}
+h1{font-size:24px;margin:0 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;min-height:176px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+.tile:hover{border-color:var(--o)}
+.tile:active{background:#fdeee8}
+a:focus-visible,button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.ic{width:52px;height:52px;border-radius:12px;background:var(--o);display:grid;place-items:center;margin-bottom:auto}
+.ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:17px;line-height:1.25;margin-top:18px}
+.tile span{font-size:14px;color:var(--mute);margin-top:4px}
+#view{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#view div{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 8px;border-bottom:1px solid var(--line)}
+#view button{font:500 16px "IBM Plex Sans",system-ui,sans-serif;color:#b83f13;background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer}
+#view iframe{flex:1;width:100%;border:0}
+</style>
+</head>
+<body>
+<div id="home">
+  <header><div class="bar"><img src="logo.png" alt="MKA" onerror="this.remove()"><b>MKA Apps</b><button id="ins" type="button" hidden>Install app</button></div></header>
+  <main><div id="help" role="status" hidden><p></p></div><h1>Pilih app</h1><nav class="tiles" id="tiles" aria-label="Senarai app"></nav></main>
+</div>
+<div id="view" hidden><div><button id="back" type="button">‹ Home</button><span id="vt"></span></div></div>
+
+<script>
+/* ===== TETAPAN =====
+   dalam: true  = app dibuka DI DALAM master app, dengan butang Home di atas.
+   dalam: false = app dibuka pada skrin yang sama (tekan Back untuk balik).
+   Tukar kepada true hanya selepas doGet app itu ada baris:
+   .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL) dan di-deploy sebagai New version. */
+const DEFECT = 'https://script.google.com/macros/s/AKfycbzUu24S-uKmp_aYfyn7OVK9xrncc6AJI17ghQSPpd6OQ_hRu1E7sKiTfW3zhVAikncDEQ/exec';
+
+/* Tambah app baru: salin satu baris { ... }, tukar id, nama, info, url dan icon.
+   Pilihan icon: report, sign, tool, check, car, calendar, chart, app */
+const APPS = [
+  { id: 'sales',   nama: 'Defect Report',   info: 'Sales: lapor defect baru',               url: DEFECT + '?page=sales', icon: 'report', dalam: true },
+  { id: 'signoff', nama: 'Defect Sign-Off', info: 'Office & installer: siapkan kes, tandatangan owner', url: DEFECT,       icon: 'sign', dalam: true },
+  { id: 'maintenance', nama: 'Defect / Maintenance Form', info: 'Project Site', url: 'https://script.google.com/macros/s/AKfycbzjUGRvIkPjq-N7waP75C9A7Y7Hq_H9zTH04T_3Risv3kJ-yQxkhm4Sq5_-wGguGiII/exec', icon: 'tool', dalam: true },
+  { id: 'qc', nama: 'Site QC', info: 'Pemeriksaan kualiti di site', url: 'https://script.google.com/macros/s/AKfycbwn2MSFP6zzzKxkEriYt3EKeqngqUAGV9Tl4mZ-fXwaO1dxb9FLSwcS6HjWe21dGvCaTw/exec', icon: 'check', dalam: true },
+  { id: 'mileage', nama: 'Mileage Claim', info: 'Tuntutan perjalanan', url: 'https://script.google.com/macros/s/AKfycbwBHczLpopgk_wl52LMplSNA9zW59oTxoLPW2HxyNBvQscR399jklDMA_S32j9XovMiKw/exec', icon: 'car', dalam: true },
+];
+
+const ICONS = {
+  report: '<path d="M6 3h9l4 4v14H6zM12.500 9v5M12.500 17.500v.01"/>',
+  sign: '<path d="M4 20h16M5 16l1-4L16 2l3 3L9 15z"/>',
+  tool: '<path d="M14.500 6.500a4 4 0 0 1 5-3l-2.500 2.500 1 2 2 1 2.500-2.500a4 4 0 0 1-5.500 5L8 20.500a2 2 0 0 1-3.500-3.500l9-9z"/>',
+  check: '<path d="M5 5h14v16H5zM9 3h6v4H9zM8.500 14l2.500 2.500 4.500-5"/>',
+  car: '<path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M7 16v3M17 16v3"/>',
+  calendar: '<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/>',
+  chart: '<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>',
+  app: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'
+};
+
+const $ = id => document.getElementById(id);
+APPS.forEach(a => {
+  const t = document.createElement('a');
+  t.className = 'tile';
+  t.href = a.dalam ? '#' + a.id : a.url;
+  t.innerHTML = '<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[a.icon] || ICONS.app) + '</svg></div><b></b><span></span>';
+  t.querySelector('b').textContent = a.nama;
+  t.querySelector('span').textContent = a.info;
+  $('tiles').append(t);
+});
+
+function route() {
+  const a = APPS.find(x => x.dalam && '#' + x.id === location.hash);
+  const old = $('view').querySelector('iframe');
+  if (old) old.remove();
+  $('home').hidden = !!a;
+  $('view').hidden = !a;
+  document.title = a ? a.nama + ' - MKA Apps' : 'MKA Apps';
+  if (!a) return;
+  $('vt').textContent = a.nama;
+  const f = document.createElement('iframe');
+  f.title = a.nama;
+  f.allow = 'camera; geolocation; clipboard-write; fullscreen';
+  f.src = a.url;
+  $('view').append(f);
+}
+$('back').onclick = () => { location.hash = ''; };
+addEventListener('hashchange', route);
+route();
+
+/* ===== INSTALL DI PHONE ===== */
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const android = /Android/.test(navigator.userAgent);
+let ask = null;
+if (!installed && (ios || android)) $('ins').hidden = false;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('ins').hidden = false; });
+addEventListener('appinstalled', () => { $('ins').hidden = true; $('help').hidden = true; });
+$('ins').onclick = async () => {
+  if (ask) { const p = ask; ask = null; p.prompt(); await p.userChoice; return; }
+  $('help').querySelector('p').textContent = ios
+    ? 'iPhone: buka link ini dalam Safari, tekan butang Share, kemudian pilih "Add to Home Screen".'
+    : 'Buka link ini dalam Chrome, tekan menu ⋮ di atas, kemudian pilih "Add to Home screen" atau "Install app".';
+  $('help').hidden = false;
+};
+</script>
+</body>
+</html>
