@@ -59,9 +59,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 const DEFECT = 'https://script.google.com/macros/s/AKfycbzUu24S-uKmp_aYfyn7OVK9xrncc6AJI17ghQSPpd6OQ_hRu1E7sKiTfW3zhVAikncDEQ/exec';
 
 /* Tambah app baru: salin satu baris { ... }, tukar id, bahagian, nama, url, icon dan warna.
-   icon = nama fail .svg dalam repo ini (report, sign, tool, check, car, app). */
+   icon = nama fail .svg dalam repo ini (report, sign, tool, check, car, meeting, app). */
 const APPS = [
   { id: 'sales',   bahagian: 'Sales', nama: 'Defect Report',   url: DEFECT + '?page=sales', icon: 'report', warna: '#ffc21a', dalam: true },
+  { id: 'presales', bahagian: 'Project Site', nama: 'Pre Sales Meeting', url: 'https://script.google.com/macros/s/AKfycbzzaRw9K4uPOjB6ZNlEJzKzZJRzW5vA4c28N8yv4w83ez_EckQM5kVdZGTCoC5_1hySAQ/exec', icon: 'meeting', warna: '#ff6259', dalam: true },
   { id: 'maintenance', bahagian: 'Project Site', nama: 'Defect / Maintenance Form', url: 'https://script.google.com/macros/s/AKfycbzjUGRvIkPjq-N7waP75C9A7Y7Hq_H9zTH04T_3Risv3kJ-yQxkhm4Sq5_-wGguGiII/exec', icon: 'tool', warna: '#1fd1e0', dalam: true },
   { id: 'qc', bahagian: 'Project Site', nama: 'Site QC', url: 'https://script.google.com/macros/s/AKfycbwn2MSFP6zzzKxkEriYt3EKeqngqUAGV9Tl4mZ-fXwaO1dxb9FLSwcS6HjWe21dGvCaTw/exec', icon: 'check', warna: '#5fdc3c', dalam: true },
   { id: 'signoff', bahagian: 'Installer', nama: 'Defect Sign‑Off', url: DEFECT,       icon: 'sign', warna: '#ff7a1f', dalam: true },
