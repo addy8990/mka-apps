@@ -1,6 +1,6 @@
 // Simpan halaman tiles supaya app cepat dibuka. Sentiasa cuba versi terbaru dulu.
-const CACHE = 'mka-apps-v5';
-const FILES = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'report.svg', 'sign.svg', 'tool.svg', 'check.svg', 'car.svg', 'meeting.svg', 'calendar.svg', 'progress.svg'];
+const CACHE = 'mka-apps-v6';
+const FILES = ['./', 'manifest.json', 'icon-m-192.png', 'icon-m-512.png', 'logo.png', 'report.svg', 'sign.svg', 'tool.svg', 'check.svg', 'car.svg', 'meeting.svg', 'calendar.svg', 'progress.svg'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
